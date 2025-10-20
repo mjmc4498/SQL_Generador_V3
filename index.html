@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de SQL para GCP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Generador de SQL para GCP</h1>
+    <nav>
+        <ul>
+            <li><a href="#" data-module="validate-table-existence">Validar existencia de tabla</a></li>
+            <li><a href="#" data-module="validate-column-headers">Validar cabeceras de columnas</a></li>
+            <li><a href="#" data-module="validate-data-types">Validar tipos de datos</a></li>
+            <li><a href="#" data-module="validate-record-count">Validar conteo de registros</a></li>
+            <li><a href="#" data-module="validate-null-values">Validar valores nulos</a></li>
+            <li><a href="#" data-module="validate-duplicate-records">Validar registros duplicados</a></li>
+            <li><a href="#" data-module="validate-key-values">Validar valores de llave</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="module-content">
+            <!-- El contenido del módulo se cargará aquí -->
+        </section>
+        <section id="sql-output">
+            <h2>SQL Generado</h2>
+            <textarea id="sql-textarea" rows="10" cols="80" readonly></textarea>
+            <button id="copy-button">Copiar al portapapeles</button>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

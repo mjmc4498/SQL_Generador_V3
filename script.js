@@ -1,17 +1,31 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const navLinks = document.querySelectorAll('nav a');
+    const navLinks = document.querySelectorAll('.list-group-item');
     const moduleContent = document.getElementById('module-content');
     const sqlTextarea = document.getElementById('sql-textarea');
     const copyButton = document.getElementById('copy-button');
+    let activeLink = null;
 
     // Cargar el primer módulo por defecto
-    loadModule('validate-table-existence');
+    const firstLink = navLinks[0];
+    if (firstLink) {
+        loadModule(firstLink.getAttribute('data-module'));
+        firstLink.classList.add('active');
+        activeLink = firstLink;
+    }
 
     navLinks.forEach(link => {
         link.addEventListener('click', (event) => {
             event.preventDefault();
+
+            if (activeLink) {
+                activeLink.classList.remove('active');
+            }
+
             const moduleName = event.target.getAttribute('data-module');
             loadModule(moduleName);
+
+            event.target.classList.add('active');
+            activeLink = event.target;
         });
     });
 
@@ -24,145 +38,249 @@ document.addEventListener('DOMContentLoaded', () => {
         moduleContent.innerHTML = '';
         sqlTextarea.value = '';
         let formHtml = '';
+        let title = '';
+
+        // Encontrar el texto del enlace para el título
+        navLinks.forEach(link => {
+            if(link.getAttribute('data-module') === moduleName) {
+                title = link.textContent;
+            }
+        });
 
         switch (moduleName) {
             case 'validate-table-existence':
                 formHtml = `
-                    <h2>Validar existencia de tabla</h2>
-                    <label for="project-id">ID del Proyecto:</label>
-                    <input type="text" id="project-id" value="iter-data-storage-pv">
-                    <label for="dataset-id">ID del Dataset:</label>
-                    <input type="text" id="dataset-id" value="raw_acsele">
-                    <label for="table-id">ID de la Tabla:</label>
-                    <input type="text" id="table-id" value="interseguror-mir_tecnica_vida_digital_reservas">
+                    <div class="mb-3">
+                        <label for="project-id" class="form-label">ID del Proyecto:</label>
+                        <input type="text" id="project-id" class="form-control" value="iter-data-storage-pv">
+                    </div>
+                    <div class="mb-3">
+                        <label for="dataset-id" class="form-label">ID del Dataset:</label>
+                        <input type="text" id="dataset-id" class="form-control" value="raw_acsele">
+                    </div>
+                    <div class="mb-3">
+                        <label for="table-id" class="form-label">ID de la Tabla:</label>
+                        <input type="text" id="table-id" class="form-control" value="interseguror-mir_tecnica_vida_digital_reservas">
+                    </div>
                 `;
                 break;
             case 'validate-column-headers':
                 formHtml = `
-                    <h2>Validar cabeceras de columnas</h2>
-                    <label for="source-project-id">ID del Proyecto Origen:</label>
-                    <input type="text" id="source-project-id" value="iter-data-storage-pv-uat">
-                    <label for="source-dataset-id">ID del Dataset Origen:</label>
-                    <input type="text" id="source-dataset-id" value="test">
-                    <label for="source-table-id">ID de la Tabla Origen:</label>
-                    <input type="text" id="source-table-id" value="base_consolidada_user_202506">
+                    <h5>Origen</h5>
+                    <div class="mb-3">
+                        <label for="source-project-id" class="form-label">ID del Proyecto Origen:</label>
+                        <input type="text" id="source-project-id" class="form-control" value="iter-data-storage-pv-uat">
+                    </div>
+                    <div class="mb-3">
+                        <label for="source-dataset-id" class="form-label">ID del Dataset Origen:</label>
+                        <input type="text" id="source-dataset-id" class="form-control" value="test">
+                    </div>
+                    <div class="mb-3">
+                        <label for="source-table-id" class="form-label">ID de la Tabla Origen:</label>
+                        <input type="text" id="source-table-id" class="form-control" value="base_consolidada_user_202506">
+                    </div>
                     <hr>
-                    <label for="dest-project-id">ID del Proyecto Destino:</label>
-                    <input type="text" id="dest-project-id" value="iter-data-storage-pv-uat">
-                    <label for="dest-dataset-id">ID del Dataset Destino:</label>
-                    <input type="text" id="dest-dataset-id" value="tfd_lrc_local_vida">
-                    <label for="dest-table-id">ID de la Tabla Destino:</label>
-                    <input type="text" id="dest-table-id" value="REPORTES_BASE_CONSOLIDADA">
+                    <h5>Destino</h5>
+                    <div class="mb-3">
+                        <label for="dest-project-id" class="form-label">ID del Proyecto Destino:</label>
+                        <input type="text" id="dest-project-id" class="form-control" value="iter-data-storage-pv-uat">
+                    </div>
+                    <div class="mb-3">
+                        <label for="dest-dataset-id" class="form-label">ID del Dataset Destino:</label>
+                        <input type="text" id="dest-dataset-id" class="form-control" value="tfd_lrc_local_vida">
+                    </div>
+                    <div class="mb-3">
+                        <label for="dest-table-id" class="form-label">ID de la Tabla Destino:</label>
+                        <input type="text" id="dest-table-id" class="form-control" value="REPORTES_BASE_CONSOLIDADA">
+                    </div>
                 `;
                 break;
             case 'validate-data-types':
-                formHtml = `
-                    <h2>Validar tipos de datos</h2>
-                    <label for="source-project-id">ID del Proyecto Origen:</label>
-                    <input type="text" id="source-project-id" value="iter-data-storage-pv-uat">
-                    <label for="source-dataset-id">ID del Dataset Origen:</label>
-                    <input type="text" id="source-dataset-id" value="test">
-                    <label for="source-table-id">ID de la Tabla Origen:</label>
-                    <input type="text" id="source-table-id" value="rescates_user_202506">
+                 formHtml = `
+                    <h5>Origen</h5>
+                    <div class="mb-3">
+                        <label for="source-project-id" class="form-label">ID del Proyecto Origen:</label>
+                        <input type="text" id="source-project-id" class="form-control" value="iter-data-storage-pv-uat">
+                    </div>
+                    <div class="mb-3">
+                        <label for="source-dataset-id" class="form-label">ID del Dataset Origen:</label>
+                        <input type="text" id="source-dataset-id" class="form-control" value="test">
+                    </div>
+                    <div class="mb-3">
+                        <label for="source-table-id" class="form-label">ID de la Tabla Origen:</label>
+                        <input type="text" id="source-table-id" class="form-control" value="rescates_user_202506">
+                    </div>
                     <hr>
-                    <label for="dest-project-id">ID del Proyecto Destino:</label>
-                    <input type="text" id="dest-project-id" value="iter-data-storage-pv-uat">
-                    <label for="dest-dataset-id">ID del Dataset Destino:</label>
-                    <input type="text" id="dest-dataset-id" value="tfd_lrc_local_vida">
-                    <label for="dest-table-id">ID de la Tabla Destino:</label>
-                    <input type="text" id="dest-table-id" value="ADAPTACIONES_RESCATES">
+                    <h5>Destino</h5>
+                    <div class="mb-3">
+                        <label for="dest-project-id" class="form-label">ID del Proyecto Destino:</label>
+                        <input type="text" id="dest-project-id" class="form-control" value="iter-data-storage-pv-uat">
+                    </div>
+                    <div class="mb-3">
+                        <label for="dest-dataset-id" class="form-label">ID del Dataset Destino:</label>
+                        <input type="text" id="dest-dataset-id" class="form-control" value="tfd_lrc_local_vida">
+                    </div>
+                    <div class="mb-3">
+                        <label for="dest-table-id" class="form-label">ID de la Tabla Destino:</label>
+                        <input type="text" id="dest-table-id" class="form-control" value="ADAPTACIONES_RESCATES">
+                    </div>
                 `;
                 break;
             case 'validate-record-count':
                 formHtml = `
-                    <h2>Validar conteo de registros</h2>
-                    <label for="source-project-id">ID del Proyecto Origen:</label>
-                    <input type="text" id="source-project-id" value="iter-data-storage-pv-uat">
-                    <label for="source-dataset-id">ID del Dataset Origen:</label>
-                    <input type="text" id="source-dataset-id" value="test">
-                    <label for="source-table-id">ID de la Tabla Origen:</label>
-                    <input type="text" id="source-table-id" value="rescates_user_202506">
+                    <h5>Origen</h5>
+                    <div class="mb-3">
+                        <label for="source-project-id" class="form-label">ID del Proyecto Origen:</label>
+                        <input type="text" id="source-project-id" class="form-control" value="iter-data-storage-pv-uat">
+                    </div>
+                    <div class="mb-3">
+                        <label for="source-dataset-id" class="form-label">ID del Dataset Origen:</label>
+                        <input type="text" id="source-dataset-id" class="form-control" value="test">
+                    </div>
+                    <div class="mb-3">
+                        <label for="source-table-id" class="form-label">ID de la Tabla Origen:</label>
+                        <input type="text" id="source-table-id" class="form-control" value="rescates_user_202506">
+                    </div>
                     <hr>
-                    <label for="dest-project-id">ID del Proyecto Destino:</label>
-                    <input type="text" id="dest-project-id" value="iter-data-storage-pv-uat">
-                    <label for="dest-dataset-id">ID del Dataset Destino:</label>
-                    <input type="text" id="dest-dataset-id" value="tfd_lrc_local_vida">
-                    <label for="dest-table-id">ID de la Tabla Destino:</label>
-                    <input type="text" id="dest-table-id" value="ADAPTACIONES_RESCATES">
+                    <h5>Destino</h5>
+                    <div class="mb-3">
+                        <label for="dest-project-id" class="form-label">ID del Proyecto Destino:</label>
+                        <input type="text" id="dest-project-id" class="form-control" value="iter-data-storage-pv-uat">
+                    </div>
+                    <div class="mb-3">
+                        <label for="dest-dataset-id" class="form-label">ID del Dataset Destino:</label>
+                        <input type="text" id="dest-dataset-id" class="form-control" value="tfd_lrc_local_vida">
+                    </div>
+                    <div class="mb-3">
+                        <label for="dest-table-id" class="form-label">ID de la Tabla Destino:</label>
+                        <input type="text" id="dest-table-id" class="form-control" value="ADAPTACIONES_RESCATES">
+                    </div>
                     <hr>
-                    <label for="date-field">Campo de Fecha:</label>
-                    <input type="text" id="date-field" value="FECHARRC">
-                    <label for="date-value">Valor de Fecha:</label>
-                    <input type="text" id="date-value" value="2025-06-30">
+                    <h5>Filtro</h5>
+                    <div class="mb-3">
+                        <label for="date-field" class="form-label">Campo de Fecha:</label>
+                        <input type="text" id="date-field" class="form-control" value="FECHARRC">
+                    </div>
+                    <div class="mb-3">
+                        <label for="date-value" class="form-label">Valor de Fecha:</label>
+                        <input type="text" id="date-value" class="form-control" value="2025-06-30">
+                    </div>
                 `;
                 break;
             case 'validate-null-values':
                 formHtml = `
-                    <h2>Validar valores nulos</h2>
-                    <label for="project-id">ID del Proyecto:</label>
-                    <input type="text" id="project-id" value="iter-data-storage-pv-uat">
-                    <label for="dataset-id">ID del Dataset:</label>
-                    <input type="text" id="dataset-id" value="tfd_lrc_local_vida">
-                    <label for="table-id">ID de la Tabla:</label>
-                    <input type="text" id="table-id" value="ADAPTACIONES_RESCATES">
-                    <label for="date-field">Campo de Fecha:</label>
-                    <input type="text" id="date-field" value="FECHARRC">
-                    <label for="date-value">Valor de Fecha:</label>
-                    <input type="text" id="date-value" value="2025-06-30">
+                     <div class="mb-3">
+                        <label for="project-id" class="form-label">ID del Proyecto:</label>
+                        <input type="text" id="project-id" class="form-control" value="iter-data-storage-pv-uat">
+                    </div>
+                    <div class="mb-3">
+                        <label for="dataset-id" class="form-label">ID del Dataset:</label>
+                        <input type="text" id="dataset-id" class="form-control" value="tfd_lrc_local_vida">
+                    </div>
+                    <div class="mb-3">
+                        <label for="table-id" class="form-label">ID de la Tabla:</label>
+                        <input type="text" id="table-id" class="form-control" value="ADAPTACIONES_RESCATES">
+                    </div>
+                    <hr>
+                    <h5>Filtro</h5>
+                    <div class="mb-3">
+                        <label for="date-field" class="form-label">Campo de Fecha:</label>
+                        <input type="text" id="date-field" class="form-control" value="FECHARRC">
+                    </div>
+                    <div class="mb-3">
+                        <label for="date-value" class="form-label">Valor de Fecha:</label>
+                        <input type="text" id="date-value" class="form-control" value="2025-06-30">
+                    </div>
                 `;
                 break;
             case 'validate-duplicate-records':
                 formHtml = `
-                    <h2>Validar registros duplicados</h2>
-                    <label for="project-id">ID del Proyecto:</label>
-                    <input type="text" id="project-id" value="iter-data-storage-pv-uat">
-                    <label for="dataset-id">ID del Dataset:</label>
-                    <input type="text" id="dataset-id" value="tfd_lrc_local_vida">
-                    <label for="table-id">ID de la Tabla:</label>
-                    <input type="text" id="table-id" value="ADAPTACIONES_RESCATES">
-                    <label for="date-field">Campo de Fecha:</label>
-                    <input type="text" id="date-field" value="FECHARRC">
-                    <label for="date-value">Valor de Fecha:</label>
-                    <input type="text" id="date-value" value="2025-06-30">
-                    <label for="group-by-field">Agrupar por Campo (para chequeo detallado):</label>
-                    <input type="text" id="group-by-field" value="pol_number">
+                    <div class="mb-3">
+                        <label for="project-id" class="form-label">ID del Proyecto:</label>
+                        <input type="text" id="project-id" class="form-control" value="iter-data-storage-pv-uat">
+                    </div>
+                    <div class="mb-3">
+                        <label for="dataset-id" class="form-label">ID del Dataset:</label>
+                        <input type="text" id="dataset-id" class="form-control" value="tfd_lrc_local_vida">
+                    </div>
+                    <div class="mb-3">
+                        <label for="table-id" class="form-label">ID de la Tabla:</label>
+                        <input type="text" id="table-id" class="form-control" value="ADAPTACIONES_RESCATES">
+                    </div>
+                    <hr>
+                     <h5>Filtro</h5>
+                    <div class="mb-3">
+                        <label for="date-field" class="form-label">Campo de Fecha:</label>
+                        <input type="text" id="date-field" class="form-control" value="FECHARRC">
+                    </div>
+                    <div class="mb-3">
+                        <label for="date-value" class="form-label">Valor de Fecha:</label>
+                        <input type="text" id="date-value" class="form-control" value="2025-06-30">
+                    </div>
+                    <hr>
+                    <h5>Detalle de Duplicados</h5>
+                    <div class="mb-3">
+                        <label for="group-by-field" class="form-label">Agrupar por Campo:</label>
+                        <input type="text" id="group-by-field" class="form-control" value="pol_number">
+                    </div>
                 `;
                 break;
             case 'validate-key-values':
                 formHtml = `
-                    <h2>Validar valores de llave</h2>
-                    <label for="source-project-id">ID del Proyecto Origen:</label>
-                    <input type="text" id="source-project-id" value="iter-data-storage-pv-uat">
-                    <label for="source-dataset-id">ID del Dataset Origen:</label>
-                    <input type="text" id="source-dataset-id" value="test">
-                    <label for="source-table-id">ID de la Tabla Origen:</label>
-                    <input type="text" id="source-table-id" value="reporte_madre_reservas_vida_user_202506">
+                    <h5>Origen</h5>
+                    <div class="mb-3">
+                        <label for="source-project-id" class="form-label">ID del Proyecto Origen:</label>
+                        <input type="text" id="source-project-id" class="form-control" value="iter-data-storage-pv-uat">
+                    </div>
+                     <div class="mb-3">
+                        <label for="source-dataset-id" class="form-label">ID del Dataset Origen:</label>
+                        <input type="text" id="source-dataset-id" class="form-control" value="test">
+                    </div>
+                    <div class="mb-3">
+                        <label for="source-table-id" class="form-label">ID de la Tabla Origen:</label>
+                        <input type="text" id="source-table-id" class="form-control" value="reporte_madre_reservas_vida_user_202506">
+                    </div>
                     <hr>
-                    <label for="dest-project-id">ID del Proyecto Destino:</label>
-                    <input type="text" id="dest-project-id" value="iter-data-storage-pv-uat">
-                    <label for="dest-dataset-id">ID del Dataset Destino:</label>
-                    <input type="text" id="dest-dataset-id" value="tfd_lrc_local_vida">
-                    <label for="dest-table-id">ID de la Tabla Destino:</label>
-                    <input type="text" id="dest-table-id" value="REPORTE_MADRE_T">
+                    <h5>Destino</h5>
+                    <div class="mb-3">
+                        <label for="dest-project-id" class="form-label">ID del Proyecto Destino:</label>
+                        <input type="text" id="dest-project-id" class="form-control" value="iter-data-storage-pv-uat">
+                    </div>
+                    <div class="mb-3">
+                        <label for="dest-dataset-id" class="form-label">ID del Dataset Destino:</label>
+                        <input type="text" id="dest-dataset-id" class="form-control" value="tfd_lrc_local_vida">
+                    </div>
+                    <div class="mb-3">
+                        <label for="dest-table-id" class="form-label">ID de la Tabla Destino:</label>
+                        <input type="text" id="dest-table-id" class="form-control" value="REPORTE_MADRE_T">
+                    </div>
                     <hr>
-                    <label for="key-field">Campo Llave:</label>
-                    <input type="text" id="key-field" value="numeropoliza">
-                    <label for="date-field">Campo de Fecha:</label>
-                    <input type="text" id="date-field" value="FECHARRC">
-                    <label for="date-value">Valor de Fecha:</label>
-                    <input type="text" id="date-value" value="2025-06-30">
+                    <h5>Configuración</h5>
+                    <div class="mb-3">
+                        <label for="key-field" class="form-label">Campo Llave:</label>
+                        <input type="text" id="key-field" class="form-control" value="numeropoliza">
+                    </div>
+                    <div class="mb-3">
+                        <label for="date-field" class="form-label">Campo de Fecha:</label>
+                        <input type="text" id="date-field" class="form-control" value="FECHARRC">
+                    </div>
+                    <div class="mb-3">
+                        <label for="date-value" class="form-label">Valor de Fecha:</label>
+                        <input type="text" id="date-value" class="form-control" value="2025-06-30">
+                    </div>
                 `;
                 break;
         }
 
-        moduleContent.innerHTML = formHtml + '<button id="generate-sql">Generar SQL</button>';
+        const fullHtml = `<h2 class="h4">${title}</h2><hr>${formHtml}<button id="generate-sql" class="btn btn-primary">Generar SQL</button>`;
+        moduleContent.innerHTML = fullHtml;
 
         document.getElementById('generate-sql').addEventListener('click', () => {
             generateSql(moduleName);
         });
     }
 
-    function generateSql(moduleName) {
+   function generateSql(moduleName) {
         let sql = '';
         switch (moduleName) {
             case 'validate-table-existence':

@@ -5,17 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Generador de SQL para GCP</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-light">
-    <header class="bg-dark text-white text-center p-3 mb-4">
-        <h1>Generador de SQL para GCP</h1>
-    </header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-boxes d-inline-block align-text-top me-2" viewBox="0 0 16 16">
+                    <path d="M7.752.066a.5.5 0 0 1 .496 0l3.75 2.143a.5.5 0 0 1 .252.434v3.995l3.498 2A.5.5 0 0 1 16 9.07v4.286a.5.5 0 0 1-.252.434l-3.75 2.143a.5.5 0 0 1-.496 0l-3.502-2-3.502 2.001a.5.5 0 0 1-.496 0l-3.75-2.143A.5.5 0 0 1 0 13.357V9.071a.5.5 0 0 1 .252-.434L3.75 6.64V2.643a.5.5 0 0 1 .252-.434L7.752.066ZM4.25 7.504 1.508 9.071l2.742 1.567 2.742-1.567L4.25 7.504ZM7.5 9.933l-2.75 1.571v3.134l2.75-1.571V9.933Zm1 3.134 2.75 1.571v-3.134L8.5 9.933v3.134Zm.508-3.996 2.742-1.567L14.5 9.071 11.75 7.504 8.508 5.936ZM8.5 2.193 5.75 3.764v3.134L8.5 8.468v-3.14L11.25 3.764V2.193L8.5 2.193Z"/>
+                </svg>
+                Generador de Consultas SQL
+            </a>
+        </div>
+    </nav>
 
     <div class="container-fluid">
         <div class="row">
-            <nav class="col-md-3 col-lg-2 d-md-block bg-white sidebar">
-                <div class="position-sticky pt-3">
-                    <h4 class="px-3">Módulos de Validación</h4>
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse bg-white shadow-sm" id="sidebarMenu">
+                <div class="position-sticky pt-4">
+                    <h4 class="px-3 mb-3">Módulos de Validación</h4>
                     <div class="list-group list-group-flush">
                         <a href="#" class="list-group-item list-group-item-action" data-module="validate-table-existence">Validar existencia de tabla</a>
                         <a href="#" class="list-group-item list-group-item-action" data-module="validate-column-headers">Validar cabeceras de columnas</a>
@@ -28,29 +36,30 @@
                 </div>
             </nav>
 
-            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-                <div class="card mb-4">
-                    <div class="card-body" id="module-content">
-                        <!-- El contenido del módulo se cargará aquí -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card mb-4">
+                            <div class="card-body" id="module-content">
+                                <!-- El contenido del módulo se cargará aquí -->
+                            </div>
+                        </div>
                     </div>
-                </div>
-
-                <div class="card">
-                     <div class="card-header">
-                        <h2 class="h5 mb-0">SQL Generado</h2>
-                    </div>
-                    <div class="card-body">
-                        <textarea id="sql-textarea" class="form-control" rows="15" readonly></textarea>
-                        <button id="copy-button" class="btn btn-secondary mt-3">Copiar al portapapeles</button>
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="h5 mb-0">SQL Generado</h2>
+                            </div>
+                            <div class="card-body">
+                                <textarea id="sql-textarea" class="form-control" rows="15" readonly></textarea>
+                                <button id="copy-button" class="btn btn-secondary mt-3">Copiar al portapapeles</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </main>
         </div>
     </div>
-
-    <footer class="bg-dark text-white text-center p-3 mt-4">
-        <p>&copy; 2024 Generador de SQL</p>
-    </footer>
 
     <script src="script.js"></script>
 </body>
